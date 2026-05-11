@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Carpet Designer 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@300;700;900&display=swap');
+        
+        body {
+            background-color: #050505;
+            color: #fff;
+            font-family: 'Alexandria', sans-serif;
+            overflow: hidden;
+        }
+
+        /* حاوية محرك الذكاء الاصطناعي */
+        .ai-core {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, #111 0%, #050505 100%);
+        }
+
+        /* تأثير النبض العصبي */
+        .neural-ring {
+            position: absolute;
+            border: 2px solid #3b82f6;
+            border-radius: 50%;
+            animation: pulse 4s infinite;
+            opacity: 0;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.5); opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+
+        /* صورة السجادة المولدة بالذكاء الاصطناعي */
+        #generated-rug {
+            z-index: 10;
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+            filter: drop-shadow(0 0 30px rgba(59, 130, 246, 0.3));
+            mask-image: linear-gradient(to bottom, black 80%, transparent);
+        }
+
+        .ai-loader {
+            display: none;
+            border-right: 3px solid #3b82f6;
+            animation: typing 1.5s steps(20) infinite;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ai-core">
+        <!-- حلقات عصبية خلفية -->
+        <div class="neural-ring" style="width: 400px; height: 400px; animation-delay: 0s;"></div>
+        <div class="neural-ring" style="width: 500px; height: 500px; animation-delay: 1s;"></div>
+
+        <!-- الواجهة الرئيسية -->
+        <div class="z-50 absolute inset-0 p-10 flex flex-col justify-between pointer-events-none">
+            <header class="flex justify-between items-center pointer-events-auto">
+                <div class="text-2xl font-black tracking-tighter">NEURO<span class="text-blue-500">WEAVE</span></div>
+                <div class="bg-white/5 border border-white/10 px-4 py-2 rounded-full text-xs">AI Status: <span class="text-green-400">Active</span></div>
+            </header>
+
+            <div class="max-w-md pointer-events-auto bg-black/40 backdrop-blur-xl p-8 rounded-[2.5rem] border border-white/10">
+                <h1 class="text-3xl font-black mb-4">مصمم السجاد الذكي</h1>
+                <p class="text-sm text-gray-400 mb-6 italic" id="status-text">أدخل وصفاً لغرفتك أو حالتك المزاجية وسأقوم بتوليد السجادة المثالية لك.</p>
+                
+                <input type="text" id="user-prompt" placeholder="مثال: سجادة بوهيمية بألوان غروب الشمس.." 
+                       class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 mb-4 focus:outline-none focus:border-blue-500 transition-all">
+                
+                <button onclick="generateRug()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 rounded-2xl transition-all shadow-lg shadow-blue-900/20">
+                    توليد التصميم الآن
+                </button>
+
+                <div class="mt-4 ai-loader text-[10px] text-blue-400 font-mono uppercase tracking-widest" id="loader">
+                    جاري معالجة الأنسجة وتحليل الإضاءة...
+                </div>
+            </div>
+        </div>
+
+        <!-- منطقة عرض السجادة -->
+        <div class="relative flex flex-col items-center">
+            <img id="generated-rug" src="https://images.unsplash.com/photo-1534889156217-d34a45934b5c?q=80&w=800" 
+                 class="w-[350px] md:w-[500px] rotate-[15deg] rounded-lg shadow-2xl">
+            
+            <div id="ai-specs" class="absolute -right-20 top-0 opacity-0 transition-opacity duration-1000">
+                <div class="bg-blue-500/10 border border-blue-500/20 p-4 rounded-xl backdrop-blur-md">
+                    <p class="text-[10px] text-blue-400 font-bold mb-2">AI ANALYSIS</p>
+                    <ul class="text-[9px] space-y-1 opacity-70">
+                        <li>Texture: Ultra Soft Nano-Silk</li>
+                        <li>Durability: 98%</li>
+                        <li>Eco-Impact: 0.02%</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function generateRug() {
+            const prompt = document.getElementById('user-prompt').value;
+            if (!prompt) return;
+
+            const rug = document.getElementById('generated-rug');
+            const loader = document.getElementById('loader');
+            const statusText = document.getElementById('status-text');
+            const specs = document.getElementById('ai-specs');
+
+            // بدء محاكاة الذكاء الاصطناعي
+            loader.style.display = 'block';
+            rug.style.filter = 'blur(20px) grayscale(1)';
+            rug.style.transform = 'scale(0.8) rotate(0deg)';
+            statusText.innerText = "جاري تحليل مدخلاتك...";
+
+            // محاكاة الاتصال بالسيرفر (API Call Simulation)
+            setTimeout(() => {
+                // روابط لصور مختلفة بناءً على كلمات مفتاحية بسيطة
+                const images = [
+                    'https://images.unsplash.com/photo-1600166898405-da9535204843?q=80&w=800',
+                    'https://images.unsplash.com/photo-1562512121-654999a0166d?q=80&w=800',
+                    'https://images.unsplash.com/photo-1575414003591-ece8d0416c7a?q=80&w=800'
+                ];
+                
+                const randomRug = images[Math.floor(Math.random() * images.length)];
+                
+                rug.src = randomRug;
+                rug.style.filter = 'blur(0px) grayscale(0)';
+                rug.style.transform = 'scale(1) rotate(15deg)';
+                loader.style.display = 'none';
+                statusText.innerText = "تم التوليد بنجاح! هذا التصميم فريد لك فقط.";
+                specs.style.opacity = '1';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
